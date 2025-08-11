@@ -1,0 +1,1826 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{ECBD069E-A4AD-4706-9AC2-2558ECDF00F2}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>stream_analysis</RootNamespace>
+    <AssemblyName>stream_analysis</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44331</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="admin\css\style.css" />
+    <Content Include="admin\icons\avasta\css\style.css" />
+    <Content Include="admin\icons\avasta\fonts\avasta.svg" />
+    <Content Include="admin\icons\flaticon\flaticon.css" />
+    <Content Include="admin\icons\flaticon\Flaticon.svg" />
+    <Content Include="admin\icons\fontawesome\css\all.min.css" />
+    <Content Include="admin\icons\line-awesome\css\line-awesome.min.css" />
+    <Content Include="admin\icons\line-awesome\fonts\la-brands-400.svg" />
+    <Content Include="admin\icons\line-awesome\fonts\la-regular-400.svg" />
+    <Content Include="admin\icons\line-awesome\fonts\la-solid-900.svg" />
+    <Content Include="admin\icons\material-design-iconic-font\css\materialdesignicons.min.css" />
+    <Content Include="admin\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.svg" />
+    <Content Include="admin\icons\simple-line-icons\css\simple-line-icons.css" />
+    <Content Include="admin\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.svg" />
+    <Content Include="admin\icons\themify-icons\css\themify-icons.css" />
+    <Content Include="admin\icons\themify-icons\fonts\themify9f24.svg" />
+    <Content Include="admin\images\1.jpg" />
+    <Content Include="admin\images\avatar\1.jpg" />
+    <Content Include="admin\images\avatar\1.png" />
+    <Content Include="admin\images\avatar\2.jpg" />
+    <Content Include="admin\images\avatar\3.jpg" />
+    <Content Include="admin\images\avatar\4.jpg" />
+    <Content Include="admin\images\avatar\5.jpg" />
+    <Content Include="admin\images\avatar\5.png" />
+    <Content Include="admin\images\avatar\6.jpg" />
+    <Content Include="admin\images\avatar\7.jpg" />
+    <Content Include="admin\images\avatar\8.jpg" />
+    <Content Include="admin\images\avatar\sn clg.jpg" />
+    <Content Include="admin\images\big\img1.jpg" />
+    <Content Include="admin\images\big\img2.jpg" />
+    <Content Include="admin\images\big\img3.jpg" />
+    <Content Include="admin\images\big\img4.jpg" />
+    <Content Include="admin\images\big\img5.jpg" />
+    <Content Include="admin\images\big\img6.jpg" />
+    <Content Include="admin\images\big\img7.jpg" />
+    <Content Include="admin\images\big\img8.jpg" />
+    <Content Include="admin\images\bio.jpg" />
+    <Content Include="admin\images\card\1.png" />
+    <Content Include="admin\images\card\2.png" />
+    <Content Include="admin\images\card\3.png" />
+    <Content Include="admin\images\courses\bio.jpg" />
+    <Content Include="admin\images\courses\bioo.jpg" />
+    <Content Include="admin\images\courses\commerce.jpg" />
+    <Content Include="admin\images\courses\humaniti.jpg" />
+    <Content Include="admin\images\courses\images %281%29.jpg" />
+    <Content Include="admin\images\courses\new commerce.jpg" />
+    <Content Include="admin\images\courses\pic1.jpg" />
+    <Content Include="admin\images\courses\pic2.jpg" />
+    <Content Include="admin\images\courses\pic3.jpg" />
+    <Content Include="admin\images\courses\pic4.jpg" />
+    <Content Include="admin\images\courses\pic5.jpg" />
+    <Content Include="admin\images\courses\pic6.jpg" />
+    <Content Include="admin\images\courses\pic7.jpg" />
+    <Content Include="admin\images\courses\pic8.jpg" />
+    <Content Include="admin\images\courses\pngtree-dna-education-biology-picture-image_2083459.jpg" />
+    <Content Include="admin\images\favicon.png" />
+    <Content Include="admin\images\like.png" />
+    <Content Include="admin\images\logo-text.png" />
+    <Content Include="admin\images\no-img-avatar.png" />
+    <Content Include="admin\images\pattern\pattern5.png" />
+    <Content Include="admin\images\product\1.jpg" />
+    <Content Include="admin\images\product\2.jpg" />
+    <Content Include="admin\images\product\3.jpg" />
+    <Content Include="admin\images\product\4.jpg" />
+    <Content Include="admin\images\product\5.jpg" />
+    <Content Include="admin\images\product\6.jpg" />
+    <Content Include="admin\images\product\7.jpg" />
+    <Content Include="admin\images\profile\1.jpg" />
+    <Content Include="admin\images\profile\10.jpg" />
+    <Content Include="admin\images\profile\2.jpg" />
+    <Content Include="admin\images\profile\3.jpg" />
+    <Content Include="admin\images\profile\4.jpg" />
+    <Content Include="admin\images\profile\5.jpg" />
+    <Content Include="admin\images\profile\6.jpg" />
+    <Content Include="admin\images\profile\7.jpg" />
+    <Content Include="admin\images\profile\8.jpg" />
+    <Content Include="admin\images\profile\9.jpg" />
+    <Content Include="admin\images\profile\cover.jpg" />
+    <Content Include="admin\images\profile\education\pic1.jpg" />
+    <Content Include="admin\images\profile\education\pic10.jpg" />
+    <Content Include="admin\images\profile\education\pic2.jpg" />
+    <Content Include="admin\images\profile\education\pic3.jpg" />
+    <Content Include="admin\images\profile\education\pic4.jpg" />
+    <Content Include="admin\images\profile\education\pic5.jpg" />
+    <Content Include="admin\images\profile\education\pic6.jpg" />
+    <Content Include="admin\images\profile\education\pic7.jpg" />
+    <Content Include="admin\images\profile\education\pic8.jpg" />
+    <Content Include="admin\images\profile\education\pic9.jpg" />
+    <Content Include="admin\images\profile\pic1.jpg" />
+    <Content Include="admin\images\profile\profile.png" />
+    <Content Include="admin\images\profile\small\pic1.jpg" />
+    <Content Include="admin\images\profile\small\pic10.jpg" />
+    <Content Include="admin\images\profile\small\pic2.jpg" />
+    <Content Include="admin\images\profile\small\pic3.jpg" />
+    <Content Include="admin\images\profile\small\pic4.jpg" />
+    <Content Include="admin\images\profile\small\pic5.jpg" />
+    <Content Include="admin\images\profile\small\pic6.jpg" />
+    <Content Include="admin\images\profile\small\pic7.jpg" />
+    <Content Include="admin\images\profile\small\pic8.jpg" />
+    <Content Include="admin\images\profile\small\pic9.jpg" />
+    <Content Include="admin\images\qr.png" />
+    <Content Include="admin\images\tab\1.jpg" />
+    <Content Include="admin\images\tab\2.jpg" />
+    <Content Include="admin\images\tab\3.jpg" />
+    <Content Include="admin\images\tab\4.jpg" />
+    <Content Include="admin\js\custom.min.js" />
+    <Content Include="admin\js\dashboard\cms.js" />
+    <Content Include="admin\js\dashboard\dashboard-2.js" />
+    <Content Include="admin\js\dashboard\dashboard-3.js" />
+    <Content Include="admin\js\dashboard\dashboard.js" />
+    <Content Include="admin\js\demo.js" />
+    <Content Include="admin\js\dlabnav-init.js" />
+    <Content Include="admin\js\plugins-init\bs-daterange-picker-init.js" />
+    <Content Include="admin\js\plugins-init\chartist-init.js" />
+    <Content Include="admin\js\plugins-init\chartjs-init.js" />
+    <Content Include="admin\js\plugins-init\clock-picker-init.js" />
+    <Content Include="admin\js\plugins-init\datatables.init.js" />
+    <Content Include="admin\js\plugins-init\flot-init.js" />
+    <Content Include="admin\js\plugins-init\fullcalendar-init.js" />
+    <Content Include="admin\js\plugins-init\jquery-ascolorpicker.init.js" />
+    <Content Include="admin\js\plugins-init\jqvmap-init.js" />
+    <Content Include="admin\js\plugins-init\material-date-picker-init.js" />
+    <Content Include="admin\js\plugins-init\morris-init.js" />
+    <Content Include="admin\js\plugins-init\nestable-init.js" />
+    <Content Include="admin\js\plugins-init\nouislider-init.js" />
+    <Content Include="admin\js\plugins-init\pickadate-init.js" />
+    <Content Include="admin\js\plugins-init\piety-init.js" />
+    <Content Include="admin\js\plugins-init\select2-init.js" />
+    <Content Include="admin\js\plugins-init\sparkline-init.js" />
+    <Content Include="admin\js\plugins-init\sweetalert.init.js" />
+    <Content Include="admin\js\plugins-init\toastr-init.js" />
+    <Content Include="admin\js\plugins-init\widgets-script-init.js" />
+    <Content Include="admin\js\styleSwitcher.js" />
+    <Content Include="admin\vendor\bootstrap-datepicker-master\css\bootstrap-datepicker.min.css" />
+    <Content Include="admin\vendor\bootstrap-datepicker-master\js\bootstrap-datepicker.min.js" />
+    <Content Include="admin\vendor\bootstrap-daterangepicker\daterangepicker.css" />
+    <Content Include="admin\vendor\bootstrap-daterangepicker\daterangepicker.js" />
+    <Content Include="admin\vendor\bootstrap-material-datetimepicker\css\bootstrap-material-datetimepicker.css" />
+    <Content Include="admin\vendor\bootstrap-material-datetimepicker\js\bootstrap-material-datetimepicker.js" />
+    <Content Include="admin\vendor\bootstrap-select\dist\css\bootstrap-select.min.css" />
+    <Content Include="admin\vendor\bootstrap-select\dist\js\bootstrap-select.min.js" />
+    <Content Include="admin\vendor\chart.js\Chart.bundle.min.js" />
+    <Content Include="admin\vendor\chartist-plugin-tooltips\js\chartist-plugin-tooltip.min.js" />
+    <Content Include="admin\vendor\chartist\css\chartist.min.css" />
+    <Content Include="admin\vendor\chartist\js\chartist.min.js" />
+    <Content Include="admin\vendor\ckeditor\ckeditor.js" />
+    <Content Include="admin\vendor\clockpicker\css\bootstrap-clockpicker.min.css" />
+    <Content Include="admin\vendor\clockpicker\js\bootstrap-clockpicker.min.js" />
+    <Content Include="admin\vendor\datatables\css\jquery.dataTables.min.css" />
+    <Content Include="admin\vendor\datatables\css\responsive.bootstrap.min.css" />
+    <Content Include="admin\vendor\datatables\js\dataTables.responsive.min.js" />
+    <Content Include="admin\vendor\datatables\js\jquery.dataTables.min.js" />
+    <Content Include="admin\vendor\dropzone\dist\dropzone.css" />
+    <Content Include="admin\vendor\dropzone\dist\dropzone.js" />
+    <Content Include="admin\vendor\flot-spline\jquery.flot.spline.min.js" />
+    <Content Include="admin\vendor\flot\jquery.flot.js" />
+    <Content Include="admin\vendor\flot\jquery.flot.pie.js" />
+    <Content Include="admin\vendor\flot\jquery.flot.resize.js" />
+    <Content Include="admin\vendor\fullcalendar\css\fullcalendar.min.css" />
+    <Content Include="admin\vendor\fullcalendar\js\fullcalendar.min.js" />
+    <Content Include="admin\vendor\global\global.min.js" />
+    <Content Include="admin\vendor\highlightjs\highlight.pack.min.js" />
+    <Content Include="admin\vendor\jquery-ascolorpicker\css\ascolorpicker.min.css" />
+    <Content Include="admin\vendor\jquery-ascolorpicker\images\alpha.png" />
+    <Content Include="admin\vendor\jquery-ascolorpicker\images\hue.png" />
+    <Content Include="admin\vendor\jquery-ascolorpicker\images\saturation.png" />
+    <Content Include="admin\vendor\jquery-ascolorpicker\images\transparent.png" />
+    <Content Include="admin\vendor\jquery-ascolorpicker\js\jquery-ascolorpicker.min.js" />
+    <Content Include="admin\vendor\jquery-ascolor\jquery-ascolor.min.js" />
+    <Content Include="admin\vendor\jquery-asgradient\jquery-asgradient.min.js" />
+    <Content Include="admin\vendor\jquery-smartwizard\dist\css\smart_wizard.min.css" />
+    <Content Include="admin\vendor\jquery-smartwizard\dist\js\jquery.smartWizard.js" />
+    <Content Include="admin\vendor\jquery-sparkline\jquery.sparkline.min.js" />
+    <Content Include="admin\vendor\jquery-steps\build\jquery.steps.min.js" />
+    <Content Include="admin\vendor\jqueryui\js\jquery-ui.min.js" />
+    <Content Include="admin\vendor\jqvmap\css\jqvmap.min.css" />
+    <Content Include="admin\vendor\jqvmap\js\jquery.vmap.min.js" />
+    <Content Include="admin\vendor\jqvmap\js\jquery.vmap.usa.js" />
+    <Content Include="admin\vendor\jqvmap\js\jquery.vmap.world.js" />
+    <Content Include="admin\vendor\lightgallery\dist\css\lg-thumbnail.css" />
+    <Content Include="admin\vendor\lightgallery\dist\css\lg-zoom.css" />
+    <Content Include="admin\vendor\lightgallery\dist\css\lightgallery.css" />
+    <Content Include="admin\vendor\lightgallery\dist\fonts\lg.svg" />
+    <Content Include="admin\vendor\lightgallery\dist\images\loading.gif" />
+    <Content Include="admin\vendor\lightgallery\dist\lightgallery.min.js" />
+    <Content Include="admin\vendor\lightgallery\dist\plugins\thumbnail\lg-thumbnail.min.js" />
+    <Content Include="admin\vendor\lightgallery\dist\plugins\zoom\lg-zoom.min.js" />
+    <Content Include="admin\vendor\metismenu\css\metisMenu.min.css" />
+    <Content Include="admin\vendor\moment\moment.min.js" />
+    <Content Include="admin\vendor\morris\morris.min.js" />
+    <Content Include="admin\vendor\nestable2\css\jquery.nestable.min.css" />
+    <Content Include="admin\vendor\nestable2\js\jquery.nestable.min.js" />
+    <Content Include="admin\vendor\nouislider\nouislider.min.css" />
+    <Content Include="admin\vendor\nouislider\nouislider.min.js" />
+    <Content Include="admin\vendor\owl-carousel\owl.carousel.css" />
+    <Content Include="admin\vendor\owl-carousel\owl.carousel.js" />
+    <Content Include="admin\vendor\peity\jquery.peity.min.js" />
+    <Content Include="admin\vendor\perfect-scrollbar\css\perfect-scrollbar.css" />
+    <Content Include="admin\vendor\pickadate\picker.date.js" />
+    <Content Include="admin\vendor\pickadate\picker.js" />
+    <Content Include="admin\vendor\pickadate\picker.time.js" />
+    <Content Include="admin\vendor\pickadate\themes\default.css" />
+    <Content Include="admin\vendor\pickadate\themes\default.date.css" />
+    <Content Include="admin\vendor\raphael\raphael.min.js" />
+    <Content Include="admin\vendor\select2\css\select2.min.css" />
+    <Content Include="admin\vendor\select2\js\select2.full.min.js" />
+    <Content Include="admin\vendor\star-rating\jquery.star-rating-svg.js" />
+    <Content Include="admin\vendor\star-rating\star-rating-svg.css" />
+    <Content Include="admin\vendor\svganimation\svg.animation.js" />
+    <Content Include="admin\vendor\svganimation\vivus.min.js" />
+    <Content Include="admin\vendor\sweetalert2\dist\sweetalert2.min.css" />
+    <Content Include="admin\vendor\sweetalert2\dist\sweetalert2.min.js" />
+    <Content Include="admin\vendor\tagify\dist\tagify.css" />
+    <Content Include="admin\vendor\tagify\dist\tagify.js" />
+    <Content Include="admin\vendor\toastr\css\toastr.min.css" />
+    <Content Include="admin\vendor\toastr\js\toastr.min.js" />
+    <Content Include="admin\vendor\wnumb\wNumb.js" />
+    <Content Include="admin\view_stream.aspx" />
+    <Content Include="admin\add_stream.aspx" />
+    <Content Include="admin\view_login.aspx" />
+    <Content Include="admin\edit_main_stream1.aspx" />
+    <Content Include="admin\view_main_stream1.aspx" />
+    <Content Include="admin\edit_stream.aspx" />
+    <Content Include="admin\view_guide.aspx" />
+    <Content Include="admin\view_register.aspx" />
+    <Content Include="admin\about_diploma.aspx" />
+    <Content Include="admin\about_human.aspx" />
+    <Content Include="admin\random_qs.aspx" />
+    <Content Include="admin\random_qs1.aspx" />
+    <Content Include="admin\add_question.aspx" />
+    <Content Include="admin\view_question.aspx" />
+    <Content Include="admin\category.aspx" />
+    <Content Include="admin\diff_stream.aspx" />
+    <Content Include="admin\view_feedback.aspx" />
+    <Content Include="admin\edit_guide.aspx" />
+    <Content Include="admin\view_results.aspx" />
+    <Content Include="admin\edit_result.aspx" />
+    <Content Include="admin\edit_question.aspx" />
+    <Content Include="admin\add_result.aspx" />
+    <Content Include="admin\science_desc.aspx" />
+    <Content Include="admin\view_science_desc.aspx" />
+    <Content Include="admin\edit_science.aspx" />
+    <Content Include="admin\commerce_desc.aspx" />
+    <Content Include="admin\view_commerce_desc.aspx" />
+    <Content Include="admin\edit_commerce.aspx" />
+    <Content Include="admin\human.aspx" />
+    <Content Include="admin\view_humman.aspx" />
+    <Content Include="admin\edit_human.aspx" />
+    <Content Include="admin\main_stream.aspx" />
+    <Content Include="admin\WebForm23.aspx" />
+    <Content Include="admin\WebForm36.aspx" />
+    <Content Include="admin\stream.aspx" />
+    <Content Include="admin\dash.aspx" />
+    <Content Include="admin\home.aspx" />
+    <Content Include="admin\rslt_detail.aspx" />
+    <Content Include="admin\category_selection.aspx" />
+    <Content Include="admin\college.aspx" />
+    <Content Include="admin\clg_department.aspx" />
+    <Content Include="admin\add_guides.aspx" />
+    <Content Include="admin\su_stream.aspx" />
+    <Content Include="admin\view_clg_department.aspx" />
+    <Content Include="admin\view_clg.aspx" />
+    <Content Include="admin\view_guides.aspx" />
+    <Content Include="admin\view_main_stream.aspx" />
+    <Content Include="admin\view_sub_stream.aspx" />
+    <Content Include="admin\edit_sub_stream.aspx" />
+    <Content Include="admin\view_college.aspx" />
+    <Content Include="admin\edit_clg.aspx" />
+    <Content Include="css\style.css" />
+    <Content Include="exams\assets\css\animation.css" />
+    <Content Include="exams\assets\css\Bootstrap\bootstrap.min.css" />
+    <Content Include="exams\assets\css\responsive.css" />
+    <Content Include="exams\assets\css\style.css" />
+    <Content Include="exams\assets\css\thankyou.css" />
+    <Content Include="exams\assets\fonts\font.css" />
+    <Content Include="exams\assets\images\bg.jpg" />
+    <Content Include="exams\assets\images\bubble.png" />
+    <Content Include="exams\assets\images\loading.gif" />
+    <Content Include="exams\assets\images\question.jpg" />
+    <Content Include="exams\assets\images\thankyou-check.png" />
+    <Content Include="exams\assets\js\Bootstrap\bootstrap.min.js" />
+    <Content Include="exams\assets\js\custom.js" />
+    <Content Include="exams\assets\js\jQuery\jquery-3.6.3.min.js" />
+    <Content Include="exams\assets\js\thankyou.js" />
+    <Content Include="exams\start_eaxam.aspx" />
+    <Content Include="icons\avasta\css\style.css" />
+    <Content Include="icons\avasta\fonts\avasta.svg" />
+    <Content Include="icons\flaticon\flaticon.css" />
+    <Content Include="icons\flaticon\Flaticon.svg" />
+    <Content Include="icons\fontawesome\css\all.min.css" />
+    <Content Include="icons\line-awesome\css\line-awesome.min.css" />
+    <Content Include="icons\line-awesome\fonts\la-brands-400.svg" />
+    <Content Include="icons\line-awesome\fonts\la-regular-400.svg" />
+    <Content Include="icons\line-awesome\fonts\la-solid-900.svg" />
+    <Content Include="icons\material-design-iconic-font\css\materialdesignicons.min.css" />
+    <Content Include="icons\material-design-iconic-font\fonts\materialdesignicons-webfont.svg" />
+    <Content Include="icons\simple-line-icons\css\simple-line-icons.css" />
+    <Content Include="icons\simple-line-icons\fonts\Simple-Line-Icons4c82.svg" />
+    <Content Include="icons\themify-icons\css\themify-icons.css" />
+    <Content Include="icons\themify-icons\fonts\themify9f24.svg" />
+    <Content Include="images\1.jpg" />
+    <Content Include="images\avatar\1.jpg" />
+    <Content Include="images\avatar\1.png" />
+    <Content Include="images\avatar\2.jpg" />
+    <Content Include="images\avatar\3.jpg" />
+    <Content Include="images\avatar\4.jpg" />
+    <Content Include="images\avatar\5.jpg" />
+    <Content Include="images\avatar\5.png" />
+    <Content Include="images\avatar\6.jpg" />
+    <Content Include="images\avatar\7.jpg" />
+    <Content Include="images\avatar\8.jpg" />
+    <Content Include="images\big\img1.jpg" />
+    <Content Include="images\big\img2.jpg" />
+    <Content Include="images\big\img3.jpg" />
+    <Content Include="images\big\img4.jpg" />
+    <Content Include="images\big\img5.jpg" />
+    <Content Include="images\big\img6.jpg" />
+    <Content Include="images\big\img7.jpg" />
+    <Content Include="images\big\img8.jpg" />
+    <Content Include="images\card\1.png" />
+    <Content Include="images\card\2.png" />
+    <Content Include="images\card\3.png" />
+    <Content Include="images\courses\pic1.jpg" />
+    <Content Include="images\courses\pic2.jpg" />
+    <Content Include="images\courses\pic3.jpg" />
+    <Content Include="images\courses\pic4.jpg" />
+    <Content Include="images\courses\pic5.jpg" />
+    <Content Include="images\courses\pic6.jpg" />
+    <Content Include="images\courses\pic7.jpg" />
+    <Content Include="images\courses\pic8.jpg" />
+    <Content Include="images\favicon.png" />
+    <Content Include="images\like.png" />
+    <Content Include="images\logo-text.png" />
+    <Content Include="images\no-img-avatar.png" />
+    <Content Include="images\pattern\pattern5.png" />
+    <Content Include="images\product\1.jpg" />
+    <Content Include="images\product\2.jpg" />
+    <Content Include="images\product\3.jpg" />
+    <Content Include="images\product\4.jpg" />
+    <Content Include="images\product\5.jpg" />
+    <Content Include="images\product\6.jpg" />
+    <Content Include="images\product\7.jpg" />
+    <Content Include="images\profile\1.jpg" />
+    <Content Include="images\profile\10.jpg" />
+    <Content Include="images\profile\2.jpg" />
+    <Content Include="images\profile\3.jpg" />
+    <Content Include="images\profile\4.jpg" />
+    <Content Include="images\profile\5.jpg" />
+    <Content Include="images\profile\6.jpg" />
+    <Content Include="images\profile\7.jpg" />
+    <Content Include="images\profile\8.jpg" />
+    <Content Include="images\profile\9.jpg" />
+    <Content Include="images\profile\cover.jpg" />
+    <Content Include="images\profile\education\pic1.jpg" />
+    <Content Include="images\profile\education\pic10.jpg" />
+    <Content Include="images\profile\education\pic2.jpg" />
+    <Content Include="images\profile\education\pic3.jpg" />
+    <Content Include="images\profile\education\pic4.jpg" />
+    <Content Include="images\profile\education\pic5.jpg" />
+    <Content Include="images\profile\education\pic6.jpg" />
+    <Content Include="images\profile\education\pic7.jpg" />
+    <Content Include="images\profile\education\pic8.jpg" />
+    <Content Include="images\profile\education\pic9.jpg" />
+    <Content Include="images\profile\pic1.jpg" />
+    <Content Include="images\profile\profile.png" />
+    <Content Include="images\profile\small\pic1.jpg" />
+    <Content Include="images\profile\small\pic10.jpg" />
+    <Content Include="images\profile\small\pic2.jpg" />
+    <Content Include="images\profile\small\pic3.jpg" />
+    <Content Include="images\profile\small\pic4.jpg" />
+    <Content Include="images\profile\small\pic5.jpg" />
+    <Content Include="images\profile\small\pic6.jpg" />
+    <Content Include="images\profile\small\pic7.jpg" />
+    <Content Include="images\profile\small\pic8.jpg" />
+    <Content Include="images\profile\small\pic9.jpg" />
+    <Content Include="images\qr.png" />
+    <Content Include="images\tab\1.jpg" />
+    <Content Include="images\tab\2.jpg" />
+    <Content Include="images\tab\3.jpg" />
+    <Content Include="images\tab\4.jpg" />
+    <Content Include="js\custom.min.js" />
+    <Content Include="js\dashboard\cms.js" />
+    <Content Include="js\dashboard\dashboard-2.js" />
+    <Content Include="js\dashboard\dashboard-3.js" />
+    <Content Include="js\dashboard\dashboard.js" />
+    <Content Include="js\demo.js" />
+    <Content Include="js\dlabnav-init.js" />
+    <Content Include="js\plugins-init\bs-daterange-picker-init.js" />
+    <Content Include="js\plugins-init\chartist-init.js" />
+    <Content Include="js\plugins-init\chartjs-init.js" />
+    <Content Include="js\plugins-init\clock-picker-init.js" />
+    <Content Include="js\plugins-init\datatables.init.js" />
+    <Content Include="js\plugins-init\flot-init.js" />
+    <Content Include="js\plugins-init\fullcalendar-init.js" />
+    <Content Include="js\plugins-init\jquery-ascolorpicker.init.js" />
+    <Content Include="js\plugins-init\jqvmap-init.js" />
+    <Content Include="js\plugins-init\material-date-picker-init.js" />
+    <Content Include="js\plugins-init\morris-init.js" />
+    <Content Include="js\plugins-init\nestable-init.js" />
+    <Content Include="js\plugins-init\nouislider-init.js" />
+    <Content Include="js\plugins-init\pickadate-init.js" />
+    <Content Include="js\plugins-init\piety-init.js" />
+    <Content Include="js\plugins-init\select2-init.js" />
+    <Content Include="js\plugins-init\sparkline-init.js" />
+    <Content Include="js\plugins-init\sweetalert.init.js" />
+    <Content Include="js\plugins-init\toastr-init.js" />
+    <Content Include="js\plugins-init\widgets-script-init.js" />
+    <Content Include="js\styleSwitcher.js" />
+    <Content Include="public_users\css\bootstrap.min.css" />
+    <Content Include="public_users\css\fontawesome-all.min.css" />
+    <Content Include="public_users\css\iofrm-style.css" />
+    <Content Include="public_users\css\iofrm-theme1.css" />
+    <Content Include="public_users\css\iofrm-theme10.css" />
+    <Content Include="public_users\css\iofrm-theme11.css" />
+    <Content Include="public_users\css\iofrm-theme12.css" />
+    <Content Include="public_users\css\iofrm-theme13.css" />
+    <Content Include="public_users\css\iofrm-theme14.css" />
+    <Content Include="public_users\css\iofrm-theme15.css" />
+    <Content Include="public_users\css\iofrm-theme16.css" />
+    <Content Include="public_users\css\iofrm-theme17.css" />
+    <Content Include="public_users\css\iofrm-theme18.css" />
+    <Content Include="public_users\css\iofrm-theme19.css" />
+    <Content Include="public_users\css\iofrm-theme2.css" />
+    <Content Include="public_users\css\iofrm-theme20.css" />
+    <Content Include="public_users\css\iofrm-theme21.css" />
+    <Content Include="public_users\css\iofrm-theme22.css" />
+    <Content Include="public_users\css\iofrm-theme23.css" />
+    <Content Include="public_users\css\iofrm-theme24.css" />
+    <Content Include="public_users\css\iofrm-theme25.css" />
+    <Content Include="public_users\css\iofrm-theme26.css" />
+    <Content Include="public_users\css\iofrm-theme27.css" />
+    <Content Include="public_users\css\iofrm-theme28.css" />
+    <Content Include="public_users\css\iofrm-theme29.css" />
+    <Content Include="public_users\css\iofrm-theme3.css" />
+    <Content Include="public_users\css\iofrm-theme30.css" />
+    <Content Include="public_users\css\iofrm-theme31.css" />
+    <Content Include="public_users\css\iofrm-theme32.css" />
+    <Content Include="public_users\css\iofrm-theme33.css" />
+    <Content Include="public_users\css\iofrm-theme34.css" />
+    <Content Include="public_users\css\iofrm-theme35.css" />
+    <Content Include="public_users\css\iofrm-theme36.css" />
+    <Content Include="public_users\css\iofrm-theme37.css" />
+    <Content Include="public_users\css\iofrm-theme38.css" />
+    <Content Include="public_users\css\iofrm-theme39.css" />
+    <Content Include="public_users\css\iofrm-theme4.css" />
+    <Content Include="public_users\css\iofrm-theme40.css" />
+    <Content Include="public_users\css\iofrm-theme41.css" />
+    <Content Include="public_users\css\iofrm-theme42.css" />
+    <Content Include="public_users\css\iofrm-theme43.css" />
+    <Content Include="public_users\css\iofrm-theme5.css" />
+    <Content Include="public_users\css\iofrm-theme6.css" />
+    <Content Include="public_users\css\iofrm-theme7.css" />
+    <Content Include="public_users\css\iofrm-theme8.css" />
+    <Content Include="public_users\css\iofrm-theme9.css" />
+    <Content Include="public_users\images\graphic1.svg" />
+    <Content Include="public_users\images\graphic10.svg" />
+    <Content Include="public_users\images\graphic13-1.svg" />
+    <Content Include="public_users\images\graphic13-2.svg" />
+    <Content Include="public_users\images\graphic14.svg" />
+    <Content Include="public_users\images\graphic15.svg" />
+    <Content Include="public_users\images\graphic16.svg" />
+    <Content Include="public_users\images\graphic2.svg" />
+    <Content Include="public_users\images\graphic3.svg" />
+    <Content Include="public_users\images\graphic4.svg" />
+    <Content Include="public_users\images\graphic5.svg" />
+    <Content Include="public_users\images\graphic6.svg" />
+    <Content Include="public_users\images\graphic7.svg" />
+    <Content Include="public_users\images\graphic8.svg" />
+    <Content Include="public_users\images\graphic9.svg" />
+    <Content Include="public_users\images\icon1.svg" />
+    <Content Include="public_users\images\img1.jpg" />
+    <Content Include="public_users\images\img2.jpg" />
+    <Content Include="public_users\images\img3.png" />
+    <Content Include="public_users\images\img4.svg" />
+    <Content Include="public_users\images\img5.png" />
+    <Content Include="public_users\images\logo-black.svg" />
+    <Content Include="public_users\images\logo-dark.svg" />
+    <Content Include="public_users\images\logo-dark2.svg" />
+    <Content Include="public_users\images\logo-grey.svg" />
+    <Content Include="public_users\images\logo-light.svg" />
+    <Content Include="public_users\images\logo-pink.svg" />
+    <Content Include="public_users\images\logo-purple.svg" />
+    <Content Include="public_users\images\logo-salpink.svg" />
+    <Content Include="public_users\images\logo-yellow.svg" />
+    <Content Include="public_users\img\form1.jpg" />
+    <Content Include="public_users\img\form10.jpg" />
+    <Content Include="public_users\img\form11.jpg" />
+    <Content Include="public_users\img\form12.jpg" />
+    <Content Include="public_users\img\form13.jpg" />
+    <Content Include="public_users\img\form14.jpg" />
+    <Content Include="public_users\img\form15-p.jpg" />
+    <Content Include="public_users\img\form15.jpg" />
+    <Content Include="public_users\img\form16.jpg" />
+    <Content Include="public_users\img\form17.jpg" />
+    <Content Include="public_users\img\form18.jpg" />
+    <Content Include="public_users\img\form19.jpg" />
+    <Content Include="public_users\img\form2.jpg" />
+    <Content Include="public_users\img\form20.jpg" />
+    <Content Include="public_users\img\form21.jpg" />
+    <Content Include="public_users\img\form22.jpg" />
+    <Content Include="public_users\img\form23.jpg" />
+    <Content Include="public_users\img\form24.jpg" />
+    <Content Include="public_users\img\form25.jpg" />
+    <Content Include="public_users\img\form26.jpg" />
+    <Content Include="public_users\img\form27.jpg" />
+    <Content Include="public_users\img\form28.jpg" />
+    <Content Include="public_users\img\form29.jpg" />
+    <Content Include="public_users\img\form3.jpg" />
+    <Content Include="public_users\img\form30.jpg" />
+    <Content Include="public_users\img\form31.jpg" />
+    <Content Include="public_users\img\form32.jpg" />
+    <Content Include="public_users\img\form33.jpg" />
+    <Content Include="public_users\img\form34.jpg" />
+    <Content Include="public_users\img\form35.jpg" />
+    <Content Include="public_users\img\form36.jpg" />
+    <Content Include="public_users\img\form37.jpg" />
+    <Content Include="public_users\img\form38.jpg" />
+    <Content Include="public_users\img\form39.jpg" />
+    <Content Include="public_users\img\form4.jpg" />
+    <Content Include="public_users\img\form40.jpg" />
+    <Content Include="public_users\img\form41.jpg" />
+    <Content Include="public_users\img\form42.jpg" />
+    <Content Include="public_users\img\form43.jpg" />
+    <Content Include="public_users\img\form5.jpg" />
+    <Content Include="public_users\img\form6.jpg" />
+    <Content Include="public_users\img\form7.jpg" />
+    <Content Include="public_users\img\form8.jpg" />
+    <Content Include="public_users\img\form9.jpg" />
+    <Content Include="public_users\js\bootstrap.bundle.min.js" />
+    <Content Include="public_users\js\cleave.min.js" />
+    <Content Include="public_users\js\jquery.min.js" />
+    <Content Include="public_users\js\main.js" />
+    <Content Include="public_users\js\popper.min.js" />
+    <Content Include="public_users\Login.aspx" />
+    <Content Include="public_users\register.aspx" />
+    <Content Include="public_users\webfonts\fa-brands-400.svg" />
+    <Content Include="public_users\webfonts\fa-regular-400.svg" />
+    <Content Include="public_users\webfonts\fa-solid-900.svg" />
+    <Content Include="user\assets\css\animation.css" />
+    <Content Include="user\assets\css\Bootstrap\bootstrap.min.css" />
+    <Content Include="user\assets\css\responsive.css" />
+    <Content Include="user\assets\css\style.css" />
+    <Content Include="user\assets\css\thankyou.css" />
+    <Content Include="user\assets\fonts\font.css" />
+    <Content Include="user\assets\images\bg.jpg" />
+    <Content Include="user\assets\images\bubble.png" />
+    <Content Include="user\assets\images\loading.gif" />
+    <Content Include="user\assets\images\question.jpg" />
+    <Content Include="user\assets\images\thankyou-check.png" />
+    <Content Include="user\assets\js\Bootstrap\bootstrap.min.js" />
+    <Content Include="user\assets\js\custom.js" />
+    <Content Include="user\assets\js\jQuery\jquery-3.6.3.min.js" />
+    <Content Include="user\assets\js\thankyou.js" />
+    <Content Include="user\css\style.css" />
+    <Content Include="user\icons\avasta\css\style.css" />
+    <Content Include="user\icons\avasta\fonts\avasta.svg" />
+    <Content Include="user\icons\flaticon\flaticon.css" />
+    <Content Include="user\icons\flaticon\Flaticon.svg" />
+    <Content Include="user\icons\fontawesome\css\all.min.css" />
+    <Content Include="user\icons\line-awesome\css\line-awesome.min.css" />
+    <Content Include="user\icons\line-awesome\fonts\la-brands-400.svg" />
+    <Content Include="user\icons\line-awesome\fonts\la-regular-400.svg" />
+    <Content Include="user\icons\line-awesome\fonts\la-solid-900.svg" />
+    <Content Include="user\icons\material-design-iconic-font\css\materialdesignicons.min.css" />
+    <Content Include="user\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.svg" />
+    <Content Include="user\icons\simple-line-icons\css\simple-line-icons.css" />
+    <Content Include="user\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.svg" />
+    <Content Include="user\icons\themify-icons\css\themify-icons.css" />
+    <Content Include="user\icons\themify-icons\fonts\themify9f24.svg" />
+    <Content Include="user\images\1.jpg" />
+    <Content Include="user\images\avatar\1.jpg" />
+    <Content Include="user\images\avatar\1.png" />
+    <Content Include="user\images\avatar\2.jpg" />
+    <Content Include="user\images\avatar\3.jpg" />
+    <Content Include="user\images\avatar\360_F_626943533_jnSHy0TpLIi2CWfmnfkpCk4qlsbX5Mq1.jpg" />
+    <Content Include="user\images\avatar\4.jpg" />
+    <Content Include="user\images\avatar\5.jpg" />
+    <Content Include="user\images\avatar\5.png" />
+    <Content Include="user\images\avatar\6.jpg" />
+    <Content Include="user\images\avatar\7.jpg" />
+    <Content Include="user\images\avatar\8.jpg" />
+    <Content Include="user\images\avatar\Career-HERO.jpg" />
+    <Content Include="user\images\avatar\cartoon-female-teacher-with-pointer-stick_29190-8259.jpg" />
+    <Content Include="user\images\avatar\Choosing-an-Oxford-course.jpg" />
+    <Content Include="user\images\big\img1.jpg" />
+    <Content Include="user\images\big\img2.jpg" />
+    <Content Include="user\images\big\img3.jpg" />
+    <Content Include="user\images\big\img4.jpg" />
+    <Content Include="user\images\big\img5.jpg" />
+    <Content Include="user\images\big\img6.jpg" />
+    <Content Include="user\images\big\img7.jpg" />
+    <Content Include="user\images\big\img8.jpg" />
+    <Content Include="user\images\bio.jpg" />
+    <Content Include="user\images\card\1.png" />
+    <Content Include="user\images\card\2.png" />
+    <Content Include="user\images\card\3.png" />
+    <Content Include="user\images\courses\accountancy.jpg" />
+    <Content Include="user\images\courses\arts.jpg" />
+    <Content Include="user\images\courses\bio.jpg" />
+    <Content Include="user\images\courses\bioo.jpg" />
+    <Content Include="user\images\courses\commerce.jpg" />
+    <Content Include="user\images\courses\humaniti.jpg" />
+    <Content Include="user\images\courses\images %281%29.jpg" />
+    <Content Include="user\images\courses\new commerce.jpg" />
+    <Content Include="user\images\courses\pic1.jpg" />
+    <Content Include="user\images\courses\pic2.jpg" />
+    <Content Include="user\images\courses\pic3.jpg" />
+    <Content Include="user\images\courses\pic4.jpg" />
+    <Content Include="user\images\courses\pic5.jpg" />
+    <Content Include="user\images\courses\pic6.jpg" />
+    <Content Include="user\images\courses\pic7.jpg" />
+    <Content Include="user\images\courses\pic8.jpg" />
+    <Content Include="user\images\courses\pngtree-dna-education-biology-picture-image_2083459.jpg" />
+    <Content Include="user\images\favicon.png" />
+    <Content Include="user\images\like.png" />
+    <Content Include="user\images\logo-text.png" />
+    <Content Include="user\images\no-img-avatar.png" />
+    <Content Include="user\images\pattern\pattern5.png" />
+    <Content Include="user\images\product\1.jpg" />
+    <Content Include="user\images\product\2.jpg" />
+    <Content Include="user\images\product\3.jpg" />
+    <Content Include="user\images\product\4.jpg" />
+    <Content Include="user\images\product\5.jpg" />
+    <Content Include="user\images\product\6.jpg" />
+    <Content Include="user\images\product\7.jpg" />
+    <Content Include="user\images\profile\1.jpg" />
+    <Content Include="user\images\profile\10.jpg" />
+    <Content Include="user\images\profile\2.jpg" />
+    <Content Include="user\images\profile\3.jpg" />
+    <Content Include="user\images\profile\4.jpg" />
+    <Content Include="user\images\profile\5.jpg" />
+    <Content Include="user\images\profile\6.jpg" />
+    <Content Include="user\images\profile\7.jpg" />
+    <Content Include="user\images\profile\8.jpg" />
+    <Content Include="user\images\profile\9.jpg" />
+    <Content Include="user\images\profile\cover.jpg" />
+    <Content Include="user\images\profile\education\pic1.jpg" />
+    <Content Include="user\images\profile\education\pic10.jpg" />
+    <Content Include="user\images\profile\education\pic2.jpg" />
+    <Content Include="user\images\profile\education\pic3.jpg" />
+    <Content Include="user\images\profile\education\pic4.jpg" />
+    <Content Include="user\images\profile\education\pic5.jpg" />
+    <Content Include="user\images\profile\education\pic6.jpg" />
+    <Content Include="user\images\profile\education\pic7.jpg" />
+    <Content Include="user\images\profile\education\pic8.jpg" />
+    <Content Include="user\images\profile\education\pic9.jpg" />
+    <Content Include="user\images\profile\pic1.jpg" />
+    <Content Include="user\images\profile\profile.png" />
+    <Content Include="user\images\profile\small\bioo.jpg" />
+    <Content Include="user\images\profile\small\pic1.jpg" />
+    <Content Include="user\images\profile\small\pic10.jpg" />
+    <Content Include="user\images\profile\small\pic2.jpg" />
+    <Content Include="user\images\profile\small\pic3.jpg" />
+    <Content Include="user\images\profile\small\pic4.jpg" />
+    <Content Include="user\images\profile\small\pic5.jpg" />
+    <Content Include="user\images\profile\small\pic6.jpg" />
+    <Content Include="user\images\profile\small\pic7.jpg" />
+    <Content Include="user\images\profile\small\pic8.jpg" />
+    <Content Include="user\images\profile\small\pic9.jpg" />
+    <Content Include="user\images\qr.png" />
+    <Content Include="user\images\tab\1.jpg" />
+    <Content Include="user\images\tab\2.jpg" />
+    <Content Include="user\images\tab\3.jpg" />
+    <Content Include="user\images\tab\4.jpg" />
+    <Content Include="user\js\custom.min.js" />
+    <Content Include="user\js\dashboard\cms.js" />
+    <Content Include="user\js\dashboard\dashboard-2.js" />
+    <Content Include="user\js\dashboard\dashboard-3.js" />
+    <Content Include="user\js\dashboard\dashboard.js" />
+    <Content Include="user\js\demo.js" />
+    <Content Include="user\js\dlabnav-init.js" />
+    <Content Include="user\js\plugins-init\bs-daterange-picker-init.js" />
+    <Content Include="user\js\plugins-init\chartist-init.js" />
+    <Content Include="user\js\plugins-init\chartjs-init.js" />
+    <Content Include="user\js\plugins-init\clock-picker-init.js" />
+    <Content Include="user\js\plugins-init\datatables.init.js" />
+    <Content Include="user\js\plugins-init\flot-init.js" />
+    <Content Include="user\js\plugins-init\fullcalendar-init.js" />
+    <Content Include="user\js\plugins-init\jquery-ascolorpicker.init.js" />
+    <Content Include="user\js\plugins-init\jqvmap-init.js" />
+    <Content Include="user\js\plugins-init\material-date-picker-init.js" />
+    <Content Include="user\js\plugins-init\morris-init.js" />
+    <Content Include="user\js\plugins-init\nestable-init.js" />
+    <Content Include="user\js\plugins-init\nouislider-init.js" />
+    <Content Include="user\js\plugins-init\pickadate-init.js" />
+    <Content Include="user\js\plugins-init\piety-init.js" />
+    <Content Include="user\js\plugins-init\select2-init.js" />
+    <Content Include="user\js\plugins-init\sparkline-init.js" />
+    <Content Include="user\js\plugins-init\sweetalert.init.js" />
+    <Content Include="user\js\plugins-init\toastr-init.js" />
+    <Content Include="user\js\plugins-init\widgets-script-init.js" />
+    <Content Include="user\js\styleSwitcher.js" />
+    <Content Include="user\vendor\bootstrap-datepicker-master\css\bootstrap-datepicker.min.css" />
+    <Content Include="user\vendor\bootstrap-datepicker-master\js\bootstrap-datepicker.min.js" />
+    <Content Include="user\vendor\bootstrap-daterangepicker\daterangepicker.css" />
+    <Content Include="user\vendor\bootstrap-daterangepicker\daterangepicker.js" />
+    <Content Include="user\vendor\bootstrap-material-datetimepicker\css\bootstrap-material-datetimepicker.css" />
+    <Content Include="user\vendor\bootstrap-material-datetimepicker\js\bootstrap-material-datetimepicker.js" />
+    <Content Include="user\vendor\bootstrap-select\dist\css\bootstrap-select.min.css" />
+    <Content Include="user\vendor\bootstrap-select\dist\js\bootstrap-select.min.js" />
+    <Content Include="user\vendor\chart.js\Chart.bundle.min.js" />
+    <Content Include="user\vendor\chartist-plugin-tooltips\js\chartist-plugin-tooltip.min.js" />
+    <Content Include="user\vendor\chartist\css\chartist.min.css" />
+    <Content Include="user\vendor\chartist\js\chartist.min.js" />
+    <Content Include="user\vendor\ckeditor\ckeditor.js" />
+    <Content Include="user\vendor\clockpicker\css\bootstrap-clockpicker.min.css" />
+    <Content Include="user\vendor\clockpicker\js\bootstrap-clockpicker.min.js" />
+    <Content Include="user\vendor\datatables\css\jquery.dataTables.min.css" />
+    <Content Include="user\vendor\datatables\css\responsive.bootstrap.min.css" />
+    <Content Include="user\vendor\datatables\js\dataTables.responsive.min.js" />
+    <Content Include="user\vendor\datatables\js\jquery.dataTables.min.js" />
+    <Content Include="user\vendor\dropzone\dist\dropzone.css" />
+    <Content Include="user\vendor\dropzone\dist\dropzone.js" />
+    <Content Include="user\vendor\flot-spline\jquery.flot.spline.min.js" />
+    <Content Include="user\vendor\flot\jquery.flot.js" />
+    <Content Include="user\vendor\flot\jquery.flot.pie.js" />
+    <Content Include="user\vendor\flot\jquery.flot.resize.js" />
+    <Content Include="user\vendor\fullcalendar\css\fullcalendar.min.css" />
+    <Content Include="user\vendor\fullcalendar\js\fullcalendar.min.js" />
+    <Content Include="user\vendor\global\global.min.js" />
+    <Content Include="user\vendor\highlightjs\highlight.pack.min.js" />
+    <Content Include="user\vendor\jquery-ascolorpicker\css\ascolorpicker.min.css" />
+    <Content Include="user\vendor\jquery-ascolorpicker\images\alpha.png" />
+    <Content Include="user\vendor\jquery-ascolorpicker\images\hue.png" />
+    <Content Include="user\vendor\jquery-ascolorpicker\images\saturation.png" />
+    <Content Include="user\vendor\jquery-ascolorpicker\images\transparent.png" />
+    <Content Include="user\vendor\jquery-ascolorpicker\js\jquery-ascolorpicker.min.js" />
+    <Content Include="user\vendor\jquery-ascolor\jquery-ascolor.min.js" />
+    <Content Include="user\vendor\jquery-asgradient\jquery-asgradient.min.js" />
+    <Content Include="user\vendor\jquery-smartwizard\dist\css\smart_wizard.min.css" />
+    <Content Include="user\vendor\jquery-smartwizard\dist\js\jquery.smartWizard.js" />
+    <Content Include="user\vendor\jquery-sparkline\jquery.sparkline.min.js" />
+    <Content Include="user\vendor\jquery-steps\build\jquery.steps.min.js" />
+    <Content Include="user\vendor\jqueryui\js\jquery-ui.min.js" />
+    <Content Include="user\vendor\jqvmap\css\jqvmap.min.css" />
+    <Content Include="user\vendor\jqvmap\js\jquery.vmap.min.js" />
+    <Content Include="user\vendor\jqvmap\js\jquery.vmap.usa.js" />
+    <Content Include="user\vendor\jqvmap\js\jquery.vmap.world.js" />
+    <Content Include="user\vendor\lightgallery\dist\css\lg-thumbnail.css" />
+    <Content Include="user\vendor\lightgallery\dist\css\lg-zoom.css" />
+    <Content Include="user\vendor\lightgallery\dist\css\lightgallery.css" />
+    <Content Include="user\vendor\lightgallery\dist\fonts\lg.svg" />
+    <Content Include="user\vendor\lightgallery\dist\images\loading.gif" />
+    <Content Include="user\vendor\lightgallery\dist\lightgallery.min.js" />
+    <Content Include="user\vendor\lightgallery\dist\plugins\thumbnail\lg-thumbnail.min.js" />
+    <Content Include="user\vendor\lightgallery\dist\plugins\zoom\lg-zoom.min.js" />
+    <Content Include="user\vendor\metismenu\css\metisMenu.min.css" />
+    <Content Include="user\vendor\moment\moment.min.js" />
+    <Content Include="user\vendor\morris\morris.min.js" />
+    <Content Include="user\vendor\nestable2\css\jquery.nestable.min.css" />
+    <Content Include="user\vendor\nestable2\js\jquery.nestable.min.js" />
+    <Content Include="user\vendor\nouislider\nouislider.min.css" />
+    <Content Include="user\vendor\nouislider\nouislider.min.js" />
+    <Content Include="user\vendor\owl-carousel\owl.carousel.css" />
+    <Content Include="user\vendor\owl-carousel\owl.carousel.js" />
+    <Content Include="user\vendor\peity\jquery.peity.min.js" />
+    <Content Include="user\vendor\perfect-scrollbar\css\perfect-scrollbar.css" />
+    <Content Include="user\vendor\pickadate\picker.date.js" />
+    <Content Include="user\vendor\pickadate\picker.js" />
+    <Content Include="user\vendor\pickadate\picker.time.js" />
+    <Content Include="user\vendor\pickadate\themes\default.css" />
+    <Content Include="user\vendor\pickadate\themes\default.date.css" />
+    <Content Include="user\vendor\raphael\raphael.min.js" />
+    <Content Include="user\vendor\select2\css\select2.min.css" />
+    <Content Include="user\vendor\select2\js\select2.full.min.js" />
+    <Content Include="user\vendor\star-rating\jquery.star-rating-svg.js" />
+    <Content Include="user\vendor\star-rating\star-rating-svg.css" />
+    <Content Include="user\vendor\svganimation\svg.animation.js" />
+    <Content Include="user\vendor\svganimation\vivus.min.js" />
+    <Content Include="user\vendor\sweetalert2\dist\sweetalert2.min.css" />
+    <Content Include="user\vendor\sweetalert2\dist\sweetalert2.min.js" />
+    <Content Include="user\vendor\tagify\dist\tagify.css" />
+    <Content Include="user\vendor\tagify\dist\tagify.js" />
+    <Content Include="user\vendor\toastr\css\toastr.min.css" />
+    <Content Include="user\vendor\toastr\js\toastr.min.js" />
+    <Content Include="user\vendor\wnumb\wNumb.js" />
+    <Content Include="user\category.aspx" />
+    <Content Include="user\view_question.aspx" />
+    <Content Include="user\userqustons.aspx" />
+    <Content Include="user\view_stream.aspx" />
+    <Content Include="user\diff_stream.aspx" />
+    <Content Include="user\view_feedback.aspx" />
+    <Content Include="user\about_stream.aspx" />
+    <Content Include="user\view_result.aspx" />
+    <Content Include="user\view_science.aspx" />
+    <Content Include="user\view_human.aspx" />
+    <Content Include="user\view_commerce.aspx" />
+    <Content Include="user\intrested.aspx" />
+    <Content Include="user\suggested_stream.aspx" />
+    <Content Include="user\career_option.aspx" />
+    <Content Include="user\strenth_weaknes.aspx" />
+    <Content Include="user\quiz.aspx" />
+    <Content Include="user\retake_quiz.aspx" />
+    <Content Include="user\science.aspx" />
+    <Content Include="user\commerce.aspx" />
+    <Content Include="user\humanities.aspx" />
+    <Content Include="user\WebForm23.aspx" />
+    <Content Include="user\quiz2.aspx" />
+    <Content Include="user\tests.aspx" />
+    <Content Include="user\dashbord.aspx" />
+    <Content Include="user\home.aspx" />
+    <Content Include="user\rslt_detail.aspx" />
+    <Content Include="user\view_main_stream.aspx" />
+    <Content Include="user\view_sub_stream.aspx" />
+    <Content Include="user\view_guides.aspx" />
+    <Content Include="user\view_college.aspx" />
+    <Content Include="user\view_clg_department.aspx" />
+    <Content Include="user\exam.aspx" />
+    <Content Include="user\profl.aspx" />
+    <Content Include="user\crct_exam.aspx" />
+    <Content Include="user\crct_exam2.aspx" />
+    <Content Include="user\feedbk.aspx" />
+    <Content Include="user\view_predict.aspx" />
+    <Content Include="user\busines.aspx" />
+    <Content Include="user\course_details.aspx" />
+    <Content Include="user\clg_card.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="admin\Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="admin\Site2.Master.cs">
+      <DependentUpon>Site2.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\Site2.Master.designer.cs">
+      <DependentUpon>Site2.Master</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_stream.aspx.cs">
+      <DependentUpon>view_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_stream.aspx.designer.cs">
+      <DependentUpon>view_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\add_stream.aspx.cs">
+      <DependentUpon>add_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\add_stream.aspx.designer.cs">
+      <DependentUpon>add_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_login.aspx.cs">
+      <DependentUpon>view_login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_login.aspx.designer.cs">
+      <DependentUpon>view_login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_main_stream1.aspx.cs">
+      <DependentUpon>edit_main_stream1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_main_stream1.aspx.designer.cs">
+      <DependentUpon>edit_main_stream1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_main_stream1.aspx.cs">
+      <DependentUpon>view_main_stream1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_main_stream1.aspx.designer.cs">
+      <DependentUpon>view_main_stream1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_stream.aspx.cs">
+      <DependentUpon>edit_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_stream.aspx.designer.cs">
+      <DependentUpon>edit_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_guide.aspx.cs">
+      <DependentUpon>view_guide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_guide.aspx.designer.cs">
+      <DependentUpon>view_guide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_register.aspx.cs">
+      <DependentUpon>view_register.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_register.aspx.designer.cs">
+      <DependentUpon>view_register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\about_diploma.aspx.cs">
+      <DependentUpon>about_diploma.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\about_diploma.aspx.designer.cs">
+      <DependentUpon>about_diploma.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\about_human.aspx.cs">
+      <DependentUpon>about_human.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\about_human.aspx.designer.cs">
+      <DependentUpon>about_human.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\random_qs.aspx.cs">
+      <DependentUpon>random_qs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\random_qs.aspx.designer.cs">
+      <DependentUpon>random_qs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\random_qs1.aspx.cs">
+      <DependentUpon>random_qs1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\random_qs1.aspx.designer.cs">
+      <DependentUpon>random_qs1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\add_question.aspx.cs">
+      <DependentUpon>add_question.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\add_question.aspx.designer.cs">
+      <DependentUpon>add_question.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_question.aspx.cs">
+      <DependentUpon>view_question.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_question.aspx.designer.cs">
+      <DependentUpon>view_question.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\category.aspx.cs">
+      <DependentUpon>category.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\category.aspx.designer.cs">
+      <DependentUpon>category.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\diff_stream.aspx.cs">
+      <DependentUpon>diff_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\diff_stream.aspx.designer.cs">
+      <DependentUpon>diff_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_feedback.aspx.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_feedback.aspx.designer.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_guide.aspx.cs">
+      <DependentUpon>edit_guide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_guide.aspx.designer.cs">
+      <DependentUpon>edit_guide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_results.aspx.cs">
+      <DependentUpon>view_results.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_results.aspx.designer.cs">
+      <DependentUpon>view_results.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_result.aspx.cs">
+      <DependentUpon>edit_result.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_result.aspx.designer.cs">
+      <DependentUpon>edit_result.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_question.aspx.cs">
+      <DependentUpon>edit_question.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_question.aspx.designer.cs">
+      <DependentUpon>edit_question.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\add_result.aspx.cs">
+      <DependentUpon>add_result.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\add_result.aspx.designer.cs">
+      <DependentUpon>add_result.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\science_desc.aspx.cs">
+      <DependentUpon>science_desc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\science_desc.aspx.designer.cs">
+      <DependentUpon>science_desc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_science_desc.aspx.cs">
+      <DependentUpon>view_science_desc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_science_desc.aspx.designer.cs">
+      <DependentUpon>view_science_desc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_science.aspx.cs">
+      <DependentUpon>edit_science.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_science.aspx.designer.cs">
+      <DependentUpon>edit_science.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\commerce_desc.aspx.cs">
+      <DependentUpon>commerce_desc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\commerce_desc.aspx.designer.cs">
+      <DependentUpon>commerce_desc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_commerce_desc.aspx.cs">
+      <DependentUpon>view_commerce_desc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_commerce_desc.aspx.designer.cs">
+      <DependentUpon>view_commerce_desc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_commerce.aspx.cs">
+      <DependentUpon>edit_commerce.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_commerce.aspx.designer.cs">
+      <DependentUpon>edit_commerce.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\human.aspx.cs">
+      <DependentUpon>human.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\human.aspx.designer.cs">
+      <DependentUpon>human.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_humman.aspx.cs">
+      <DependentUpon>view_humman.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_humman.aspx.designer.cs">
+      <DependentUpon>view_humman.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_human.aspx.cs">
+      <DependentUpon>edit_human.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_human.aspx.designer.cs">
+      <DependentUpon>edit_human.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\main_stream.aspx.cs">
+      <DependentUpon>main_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\main_stream.aspx.designer.cs">
+      <DependentUpon>main_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\WebForm23.aspx.cs">
+      <DependentUpon>WebForm23.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\WebForm23.aspx.designer.cs">
+      <DependentUpon>WebForm23.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\WebForm36.aspx.cs">
+      <DependentUpon>WebForm36.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\WebForm36.aspx.designer.cs">
+      <DependentUpon>WebForm36.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\stream.aspx.cs">
+      <DependentUpon>stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\stream.aspx.designer.cs">
+      <DependentUpon>stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\dash.aspx.cs">
+      <DependentUpon>dash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\dash.aspx.designer.cs">
+      <DependentUpon>dash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\home.aspx.cs">
+      <DependentUpon>home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\home.aspx.designer.cs">
+      <DependentUpon>home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\rslt_detail.aspx.cs">
+      <DependentUpon>rslt_detail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\rslt_detail.aspx.designer.cs">
+      <DependentUpon>rslt_detail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\category_selection.aspx.cs">
+      <DependentUpon>category_selection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\category_selection.aspx.designer.cs">
+      <DependentUpon>category_selection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\college.aspx.cs">
+      <DependentUpon>college.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\college.aspx.designer.cs">
+      <DependentUpon>college.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\clg_department.aspx.cs">
+      <DependentUpon>clg_department.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\clg_department.aspx.designer.cs">
+      <DependentUpon>clg_department.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\add_guides.aspx.cs">
+      <DependentUpon>add_guides.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\add_guides.aspx.designer.cs">
+      <DependentUpon>add_guides.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\su_stream.aspx.cs">
+      <DependentUpon>su_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\su_stream.aspx.designer.cs">
+      <DependentUpon>su_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_clg_department.aspx.cs">
+      <DependentUpon>view_clg_department.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_clg_department.aspx.designer.cs">
+      <DependentUpon>view_clg_department.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_clg.aspx.cs">
+      <DependentUpon>view_clg.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_clg.aspx.designer.cs">
+      <DependentUpon>view_clg.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_guides.aspx.cs">
+      <DependentUpon>view_guides.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_guides.aspx.designer.cs">
+      <DependentUpon>view_guides.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_main_stream.aspx.cs">
+      <DependentUpon>view_main_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_main_stream.aspx.designer.cs">
+      <DependentUpon>view_main_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_sub_stream.aspx.cs">
+      <DependentUpon>view_sub_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_sub_stream.aspx.designer.cs">
+      <DependentUpon>view_sub_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_sub_stream.aspx.cs">
+      <DependentUpon>edit_sub_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_sub_stream.aspx.designer.cs">
+      <DependentUpon>edit_sub_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\view_college.aspx.cs">
+      <DependentUpon>view_college.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\view_college.aspx.designer.cs">
+      <DependentUpon>view_college.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\edit_clg.aspx.cs">
+      <DependentUpon>edit_clg.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\edit_clg.aspx.designer.cs">
+      <DependentUpon>edit_clg.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DB\db_connection.cs" />
+    <Compile Include="exams\start_eaxam.aspx.cs">
+      <DependentUpon>start_eaxam.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="exams\start_eaxam.aspx.designer.cs">
+      <DependentUpon>start_eaxam.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="public_users\Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="public_users\Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="public_users\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="public_users\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="public_users\register.aspx.cs">
+      <DependentUpon>register.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="public_users\register.aspx.designer.cs">
+      <DependentUpon>register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="user\category.aspx.cs">
+      <DependentUpon>category.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\category.aspx.designer.cs">
+      <DependentUpon>category.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\Site2.Master.cs">
+      <DependentUpon>Site2.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\Site2.Master.designer.cs">
+      <DependentUpon>Site2.Master</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_question.aspx.cs">
+      <DependentUpon>view_question.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_question.aspx.designer.cs">
+      <DependentUpon>view_question.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\userqustons.aspx.cs">
+      <DependentUpon>userqustons.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\userqustons.aspx.designer.cs">
+      <DependentUpon>userqustons.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_stream.aspx.cs">
+      <DependentUpon>view_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_stream.aspx.designer.cs">
+      <DependentUpon>view_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\diff_stream.aspx.cs">
+      <DependentUpon>diff_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\diff_stream.aspx.designer.cs">
+      <DependentUpon>diff_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_feedback.aspx.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_feedback.aspx.designer.cs">
+      <DependentUpon>view_feedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\about_stream.aspx.cs">
+      <DependentUpon>about_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\about_stream.aspx.designer.cs">
+      <DependentUpon>about_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_result.aspx.cs">
+      <DependentUpon>view_result.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_result.aspx.designer.cs">
+      <DependentUpon>view_result.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_science.aspx.cs">
+      <DependentUpon>view_science.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_science.aspx.designer.cs">
+      <DependentUpon>view_science.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_human.aspx.cs">
+      <DependentUpon>view_human.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_human.aspx.designer.cs">
+      <DependentUpon>view_human.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_commerce.aspx.cs">
+      <DependentUpon>view_commerce.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_commerce.aspx.designer.cs">
+      <DependentUpon>view_commerce.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\intrested.aspx.cs">
+      <DependentUpon>intrested.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\intrested.aspx.designer.cs">
+      <DependentUpon>intrested.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\suggested_stream.aspx.cs">
+      <DependentUpon>suggested_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\suggested_stream.aspx.designer.cs">
+      <DependentUpon>suggested_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\career_option.aspx.cs">
+      <DependentUpon>career_option.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\career_option.aspx.designer.cs">
+      <DependentUpon>career_option.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\strenth_weaknes.aspx.cs">
+      <DependentUpon>strenth_weaknes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\strenth_weaknes.aspx.designer.cs">
+      <DependentUpon>strenth_weaknes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\quiz.aspx.cs">
+      <DependentUpon>quiz.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\quiz.aspx.designer.cs">
+      <DependentUpon>quiz.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\retake_quiz.aspx.cs">
+      <DependentUpon>retake_quiz.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\retake_quiz.aspx.designer.cs">
+      <DependentUpon>retake_quiz.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\science.aspx.cs">
+      <DependentUpon>science.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\science.aspx.designer.cs">
+      <DependentUpon>science.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\commerce.aspx.cs">
+      <DependentUpon>commerce.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\commerce.aspx.designer.cs">
+      <DependentUpon>commerce.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\humanities.aspx.cs">
+      <DependentUpon>humanities.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\humanities.aspx.designer.cs">
+      <DependentUpon>humanities.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\WebForm23.aspx.cs">
+      <DependentUpon>WebForm23.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\WebForm23.aspx.designer.cs">
+      <DependentUpon>WebForm23.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\quiz2.aspx.cs">
+      <DependentUpon>quiz2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\quiz2.aspx.designer.cs">
+      <DependentUpon>quiz2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\tests.aspx.cs">
+      <DependentUpon>tests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\tests.aspx.designer.cs">
+      <DependentUpon>tests.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\dashbord.aspx.cs">
+      <DependentUpon>dashbord.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\dashbord.aspx.designer.cs">
+      <DependentUpon>dashbord.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\home.aspx.cs">
+      <DependentUpon>home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\home.aspx.designer.cs">
+      <DependentUpon>home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\rslt_detail.aspx.cs">
+      <DependentUpon>rslt_detail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\rslt_detail.aspx.designer.cs">
+      <DependentUpon>rslt_detail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_main_stream.aspx.cs">
+      <DependentUpon>view_main_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_main_stream.aspx.designer.cs">
+      <DependentUpon>view_main_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_sub_stream.aspx.cs">
+      <DependentUpon>view_sub_stream.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_sub_stream.aspx.designer.cs">
+      <DependentUpon>view_sub_stream.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_guides.aspx.cs">
+      <DependentUpon>view_guides.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_guides.aspx.designer.cs">
+      <DependentUpon>view_guides.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_college.aspx.cs">
+      <DependentUpon>view_college.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_college.aspx.designer.cs">
+      <DependentUpon>view_college.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_clg_department.aspx.cs">
+      <DependentUpon>view_clg_department.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_clg_department.aspx.designer.cs">
+      <DependentUpon>view_clg_department.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\exam.aspx.cs">
+      <DependentUpon>exam.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\exam.aspx.designer.cs">
+      <DependentUpon>exam.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\profl.aspx.cs">
+      <DependentUpon>profl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\profl.aspx.designer.cs">
+      <DependentUpon>profl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\crct_exam.aspx.cs">
+      <DependentUpon>crct_exam.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\crct_exam.aspx.designer.cs">
+      <DependentUpon>crct_exam.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\crct_exam2.aspx.cs">
+      <DependentUpon>crct_exam2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\crct_exam2.aspx.designer.cs">
+      <DependentUpon>crct_exam2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\feedbk.aspx.cs">
+      <DependentUpon>feedbk.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\feedbk.aspx.designer.cs">
+      <DependentUpon>feedbk.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\view_predict.aspx.cs">
+      <DependentUpon>view_predict.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\view_predict.aspx.designer.cs">
+      <DependentUpon>view_predict.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\busines.aspx.cs">
+      <DependentUpon>busines.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\busines.aspx.designer.cs">
+      <DependentUpon>busines.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\course_details.aspx.cs">
+      <DependentUpon>course_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\course_details.aspx.designer.cs">
+      <DependentUpon>course_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="user\clg_card.aspx.cs">
+      <DependentUpon>clg_card.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="user\clg_card.aspx.designer.cs">
+      <DependentUpon>clg_card.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="admin\icons\avasta\fonts\avasta.eot" />
+    <Content Include="admin\icons\avasta\fonts\avasta.ttf" />
+    <Content Include="admin\icons\avasta\fonts\avasta.woff" />
+    <Content Include="admin\icons\avasta\fonts\avasta.woff2" />
+    <Content Include="admin\icons\flaticon\Flaticon-1.eot" />
+    <Content Include="admin\icons\flaticon\Flaticon.eot" />
+    <Content Include="admin\icons\flaticon\Flaticon.ttf" />
+    <Content Include="admin\icons\flaticon\Flaticon.woff" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-v4compatibility.ttf" />
+    <Content Include="admin\icons\fontawesome\webfonts\fa-v4compatibility.woff2" />
+    <Content Include="admin\icons\line-awesome\fonts\la-brands-400-1.eot" />
+    <Content Include="admin\icons\line-awesome\fonts\la-brands-400.eot" />
+    <Content Include="admin\icons\line-awesome\fonts\la-brands-400.ttf" />
+    <Content Include="admin\icons\line-awesome\fonts\la-brands-400.woff" />
+    <Content Include="admin\icons\line-awesome\fonts\la-brands-400.woff2" />
+    <Content Include="admin\icons\line-awesome\fonts\la-regular-400-1.eot" />
+    <Content Include="admin\icons\line-awesome\fonts\la-regular-400.eot" />
+    <Content Include="admin\icons\line-awesome\fonts\la-regular-400.ttf" />
+    <Content Include="admin\icons\line-awesome\fonts\la-regular-400.woff" />
+    <Content Include="admin\icons\line-awesome\fonts\la-regular-400.woff2" />
+    <Content Include="admin\icons\line-awesome\fonts\la-solid-900-1.eot" />
+    <Content Include="admin\icons\line-awesome\fonts\la-solid-900.eot" />
+    <Content Include="admin\icons\line-awesome\fonts\la-solid-900.ttf" />
+    <Content Include="admin\icons\line-awesome\fonts\la-solid-900.woff" />
+    <Content Include="admin\icons\line-awesome\fonts\la-solid-900.woff2" />
+    <Content Include="admin\icons\material-design-iconic-font\fonts\materialdesignicons-webfont-1.eot" />
+    <Content Include="admin\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.eot" />
+    <Content Include="admin\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.ttf" />
+    <Content Include="admin\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.woff" />
+    <Content Include="admin\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.woff2" />
+    <Content Include="admin\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.eot" />
+    <Content Include="admin\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.ttf" />
+    <Content Include="admin\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.woff" />
+    <Content Include="admin\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.woff2" />
+    <Content Include="admin\icons\simple-line-icons\fonts\Simple-Line-Iconsd41d.eot" />
+    <Content Include="admin\icons\themify-icons\fonts\themify.ttf" />
+    <Content Include="admin\icons\themify-icons\fonts\themify.woff" />
+    <Content Include="admin\icons\themify-icons\fonts\themify9f24.eot" />
+    <Content Include="admin\icons\themify-icons\fonts\themifyd41d.eot" />
+    <Content Include="admin\vendor\lightgallery\dist\fonts\lg.ttf" />
+    <Content Include="admin\vendor\lightgallery\dist\fonts\lg.woff" />
+    <Content Include="admin\vendor\lightgallery\dist\fonts\lg.woff2" />
+    <Content Include="admin\Site1.Master" />
+    <Content Include="admin\Site2.Master" />
+    <Content Include="icons\avasta\fonts\avasta.eot" />
+    <Content Include="icons\avasta\fonts\avasta.ttf" />
+    <Content Include="icons\avasta\fonts\avasta.woff" />
+    <Content Include="icons\avasta\fonts\avasta.woff2" />
+    <Content Include="icons\flaticon\Flaticon-1.eot" />
+    <Content Include="icons\flaticon\Flaticon.eot" />
+    <Content Include="icons\flaticon\Flaticon.ttf" />
+    <Content Include="icons\flaticon\Flaticon.woff" />
+    <Content Include="icons\fontawesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="icons\fontawesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="icons\fontawesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="icons\fontawesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="icons\fontawesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="icons\fontawesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="icons\fontawesome\webfonts\fa-v4compatibility.ttf" />
+    <Content Include="icons\fontawesome\webfonts\fa-v4compatibility.woff2" />
+    <Content Include="icons\line-awesome\fonts\la-brands-400-1.eot" />
+    <Content Include="icons\line-awesome\fonts\la-brands-400.eot" />
+    <Content Include="icons\line-awesome\fonts\la-brands-400.ttf" />
+    <Content Include="icons\line-awesome\fonts\la-brands-400.woff" />
+    <Content Include="icons\line-awesome\fonts\la-brands-400.woff2" />
+    <Content Include="icons\line-awesome\fonts\la-regular-400-1.eot" />
+    <Content Include="icons\line-awesome\fonts\la-regular-400.eot" />
+    <Content Include="icons\line-awesome\fonts\la-regular-400.ttf" />
+    <Content Include="icons\line-awesome\fonts\la-regular-400.woff" />
+    <Content Include="icons\line-awesome\fonts\la-regular-400.woff2" />
+    <Content Include="icons\line-awesome\fonts\la-solid-900-1.eot" />
+    <Content Include="icons\line-awesome\fonts\la-solid-900.eot" />
+    <Content Include="icons\line-awesome\fonts\la-solid-900.ttf" />
+    <Content Include="icons\line-awesome\fonts\la-solid-900.woff" />
+    <Content Include="icons\line-awesome\fonts\la-solid-900.woff2" />
+    <Content Include="icons\material-design-iconic-font\fonts\materialdesignicons-webfont-1.eot" />
+    <Content Include="icons\material-design-iconic-font\fonts\materialdesignicons-webfont.eot" />
+    <Content Include="icons\material-design-iconic-font\fonts\materialdesignicons-webfont.ttf" />
+    <Content Include="icons\material-design-iconic-font\fonts\materialdesignicons-webfont.woff" />
+    <Content Include="icons\material-design-iconic-font\fonts\materialdesignicons-webfont.woff2" />
+    <Content Include="icons\simple-line-icons\fonts\Simple-Line-Icons4c82.eot" />
+    <Content Include="icons\simple-line-icons\fonts\Simple-Line-Icons4c82.ttf" />
+    <Content Include="icons\simple-line-icons\fonts\Simple-Line-Icons4c82.woff" />
+    <Content Include="icons\simple-line-icons\fonts\Simple-Line-Icons4c82.woff2" />
+    <Content Include="icons\simple-line-icons\fonts\Simple-Line-Iconsd41d.eot" />
+    <Content Include="icons\themify-icons\fonts\themify.ttf" />
+    <Content Include="icons\themify-icons\fonts\themify.woff" />
+    <Content Include="icons\themify-icons\fonts\themify9f24.eot" />
+    <Content Include="icons\themify-icons\fonts\themifyd41d.eot" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-BOLD.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-BOLDCOND.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-BOLDCONDIT.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-BOLDIT.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-COND.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-CONDIT.woff" />
+    <Content Include="exams\assets\fonts\MyriadPro-Light.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-REGULAR.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-SEMIBOLD.woff" />
+    <Content Include="exams\assets\fonts\MYRIADPRO-SEMIBOLDIT.woff" />
+    <None Include="packages.config" />
+    <Content Include="public_users\Site1.Master" />
+    <Content Include="user\icons\avasta\fonts\avasta.eot" />
+    <Content Include="user\icons\avasta\fonts\avasta.ttf" />
+    <Content Include="user\icons\avasta\fonts\avasta.woff" />
+    <Content Include="user\icons\avasta\fonts\avasta.woff2" />
+    <Content Include="user\icons\flaticon\Flaticon-1.eot" />
+    <Content Include="user\icons\flaticon\Flaticon.eot" />
+    <Content Include="user\icons\flaticon\Flaticon.ttf" />
+    <Content Include="user\icons\flaticon\Flaticon.woff" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-v4compatibility.ttf" />
+    <Content Include="user\icons\fontawesome\webfonts\fa-v4compatibility.woff2" />
+    <Content Include="user\icons\line-awesome\fonts\la-brands-400-1.eot" />
+    <Content Include="user\icons\line-awesome\fonts\la-brands-400.eot" />
+    <Content Include="user\icons\line-awesome\fonts\la-brands-400.ttf" />
+    <Content Include="user\icons\line-awesome\fonts\la-brands-400.woff" />
+    <Content Include="user\icons\line-awesome\fonts\la-brands-400.woff2" />
+    <Content Include="user\icons\line-awesome\fonts\la-regular-400-1.eot" />
+    <Content Include="user\icons\line-awesome\fonts\la-regular-400.eot" />
+    <Content Include="user\icons\line-awesome\fonts\la-regular-400.ttf" />
+    <Content Include="user\icons\line-awesome\fonts\la-regular-400.woff" />
+    <Content Include="user\icons\line-awesome\fonts\la-regular-400.woff2" />
+    <Content Include="user\icons\line-awesome\fonts\la-solid-900-1.eot" />
+    <Content Include="user\icons\line-awesome\fonts\la-solid-900.eot" />
+    <Content Include="user\icons\line-awesome\fonts\la-solid-900.ttf" />
+    <Content Include="user\icons\line-awesome\fonts\la-solid-900.woff" />
+    <Content Include="user\icons\line-awesome\fonts\la-solid-900.woff2" />
+    <Content Include="user\icons\material-design-iconic-font\fonts\materialdesignicons-webfont-1.eot" />
+    <Content Include="user\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.eot" />
+    <Content Include="user\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.ttf" />
+    <Content Include="user\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.woff" />
+    <Content Include="user\icons\material-design-iconic-font\fonts\materialdesignicons-webfont.woff2" />
+    <Content Include="user\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.eot" />
+    <Content Include="user\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.ttf" />
+    <Content Include="user\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.woff" />
+    <Content Include="user\icons\simple-line-icons\fonts\Simple-Line-Icons4c82.woff2" />
+    <Content Include="user\icons\simple-line-icons\fonts\Simple-Line-Iconsd41d.eot" />
+    <Content Include="user\icons\themify-icons\fonts\themify.ttf" />
+    <Content Include="user\icons\themify-icons\fonts\themify.woff" />
+    <Content Include="user\icons\themify-icons\fonts\themify9f24.eot" />
+    <Content Include="user\icons\themify-icons\fonts\themifyd41d.eot" />
+    <Content Include="user\vendor\lightgallery\dist\fonts\lg.ttf" />
+    <Content Include="user\vendor\lightgallery\dist\fonts\lg.woff" />
+    <Content Include="user\vendor\lightgallery\dist\fonts\lg.woff2" />
+    <Content Include="public_users\webfonts\fa-brands-400-1.eot" />
+    <Content Include="public_users\webfonts\fa-brands-400.eot" />
+    <Content Include="public_users\webfonts\fa-brands-400.ttf" />
+    <Content Include="public_users\webfonts\fa-brands-400.woff" />
+    <Content Include="public_users\webfonts\fa-brands-400.woff2" />
+    <Content Include="public_users\webfonts\fa-regular-400-1.eot" />
+    <Content Include="public_users\webfonts\fa-regular-400.eot" />
+    <Content Include="public_users\webfonts\fa-regular-400.ttf" />
+    <Content Include="public_users\webfonts\fa-regular-400.woff" />
+    <Content Include="public_users\webfonts\fa-regular-400.woff2" />
+    <Content Include="public_users\webfonts\fa-solid-900-1.eot" />
+    <Content Include="public_users\webfonts\fa-solid-900.eot" />
+    <Content Include="public_users\webfonts\fa-solid-900.ttf" />
+    <Content Include="public_users\webfonts\fa-solid-900.woff" />
+    <Content Include="public_users\webfonts\fa-solid-900.woff2" />
+    <Content Include="user\Site1.Master" />
+    <Content Include="user\Site2.Master" />
+    <Content Include="user\assets\fonts\MYRIADPRO-BOLD.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-BOLDCOND.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-BOLDCONDIT.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-BOLDIT.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-COND.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-CONDIT.woff" />
+    <Content Include="user\assets\fonts\MyriadPro-Light.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-REGULAR.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-SEMIBOLD.woff" />
+    <Content Include="user\assets\fonts\MYRIADPRO-SEMIBOLDIT.woff" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BLL_streamanalysis\BLL_streamanalysis.csproj">
+      <Project>{1a688370-2d68-4440-8926-b7c6f2c1b7c5}</Project>
+      <Name>BLL_streamanalysis</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DAL_streamanalysis\DAL_streamanalysis.csproj">
+      <Project>{dd3d136a-3908-4379-bf85-c97adedfaa65}</Project>
+      <Name>DAL_streamanalysis</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="mainstr\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>57164</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44331/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
